@@ -29,6 +29,12 @@ sha256sums=('7c7ad9a3c41ad1c81d74f20e07b36703c458fff649fc1d0dfdae4b3f4cd1f56c'
             '157a9848b6b6669a3911d20d780d4f5c1028290c69d37075a9bb8cb8e3d0b30d'
             'd917730e72fc1db483fc7a64e4ade9c4cebb91df9199b3981a3a107232602e23')
 
+prepare() {
+  cd "${pkgname}-${pkgver}"
+  export GOPATH="${srcdir}"
+  go mod download -modcacherw
+}
+
 build() {
   # make ui/build
   cd $srcdir/parca-$pkgver/ui
