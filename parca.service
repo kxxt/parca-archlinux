@@ -8,6 +8,8 @@ User=parca
 Group=parca
 Restart=on-failure
 WorkingDirectory=/var/lib/parca
+ConfigurationDirectory=parca
+StateDirectory=parca
 EnvironmentFile=-/etc/conf.d/parca
 ExecStart=/usr/bin/parca --config-path=/etc/parca/parca.yaml $PARCA_ARGS
 ExecReload=/bin/kill -HUP $MAINPID
